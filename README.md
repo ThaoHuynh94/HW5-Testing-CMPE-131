@@ -55,3 +55,18 @@
       app = create_app()
       app.config.update({"TESTING": True})
       yield app  # setup before, cleanup after
+
+---
+
+## Pytest Features Used
+
+This project demonstrates several key pytest features:
+
+- **`@pytest.mark.parametrize`** – Runs the same test function with multiple sets of inputs and expected outputs (used in most unit tests).  
+- **`@pytest.fixture()`** – Provides reusable setup data, such as the `simple_price_list` used in bulk total tests.  
+- **`pytest.raises()`** – Verifies that invalid inputs correctly raise expected exceptions (used in invalid input tests).  
+- **`pytest.approx()`** – Allows comparison of floating-point values with small rounding differences (used for currency and discount calculations).  
+- **`tmp_path` fixture** – Creates and cleans up temporary files automatically for integration tests that simulate reading/writing CSV and receipt files.
+
+These features were used across unit, integration, and regression tests to make the test suite reusable, organized, and complete.
+
